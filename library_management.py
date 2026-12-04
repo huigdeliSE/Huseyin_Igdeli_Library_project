@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 import loan_system
 from book_system import Author
 import member_system
@@ -66,3 +67,14 @@ class Library:
         return list(self.books.values())
 
         
+=======
+import loan_system
+import book_system
+import member_system
+class Library:
+    def __init__(self, name, book: book_system, loan: loan_system, member: member_system):
+        self.name = name
+        self.Book = book
+        self.Member = member
+        self.loan = loan
+>>>>>>> ba0fccd0bb2e1270492e0fbf0238f28b11ac5e8e
