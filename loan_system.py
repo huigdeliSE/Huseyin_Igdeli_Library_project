@@ -21,12 +21,3 @@ class Loan:
     def to_dict(self):
         return {"loan": self.loan, "book": self.book, "member": self.member, "loan_date": self.loan_date.strftime("%Y-%m-%d"), "due_date": self.due_date.strftime("%Y-%m-%d"), "return_date": self.return_date.strftime("%Y-%m-%d") if self.return_date else None}    
 
-=======
-import book_system
-import member_system
-class Loan:
-    def __init__(self, loan, book: book_system, member: member_system):
-        self.loan = loan
-        self.book = book
-        self.member = member  
->>>>>>> ba0fccd0bb2e1270492e0fbf0238f28b11ac5e8e
