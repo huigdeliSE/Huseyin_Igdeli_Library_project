@@ -33,3 +33,7 @@ if __name__ == "__main__":
     print(f"\n'Dystopia' arama sonucu: {[b.title for b in search_results]}")
 
     library.save_to_json()    
+<<<<<<< HEAD
+=======
+
+>>>>>>> 604d03a (Stage_03 commits)
