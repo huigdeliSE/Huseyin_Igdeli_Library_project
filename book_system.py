@@ -23,9 +23,5 @@ class Author:
         self.name = name        
     def to_dict(self):
         return {"author": self.author, "name": self.name}
-<<<<<<< HEAD
-    
-=======
-        
 
->>>>>>> f324e43 (Stage_03 commits)
+    
