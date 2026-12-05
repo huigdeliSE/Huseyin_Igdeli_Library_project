@@ -1,8 +1,10 @@
-<<<<<<< HEAD
+import json
 import loan_system
 from book_system import Author
 import member_system
 from datetime import datetime, timedelta
+from collections import Counter
+from loan_system import Loan
 class Library:
     def __init__(self):
         self.books = {}
@@ -30,7 +32,7 @@ class Library:
         member.borrowed_books.append(book)
         member.borrow_history.append(book)
 
-        loan = loan(self.loan_counter, book, member, loan_date=loan_date)
+        loan = Loan(self.loan_counter, book, member, loan_date=loan_date)
         self.loan_counter += 1
         self.loans.append(loan)
         return True, f"'{book.title}', {member.name} tarafından ödünç alındı. Son teslim tarhi: {loan.due_date.strftime('%Y-%m-%d')}"
@@ -65,4 +67,44 @@ class Library:
         elif by == "pub_year":
             return sorted(self.books.values(), key=lambda b: b.pub_year, reverse=reverse)
         return list(self.books.values())
+    def recommend_books(self, member, limit=3):
+        member = self.members.get(member)
+        if not member or not member.borrow_history:
+            return self.sort_books(by="popularity")[:limit]
+        genre_counts = Counter(b.genre for b in member.borrow_history)
+        fav_genres = [g for g, _ in genre_counts.most_common()]
+        recommendations = []
+        read_book_ids = {b.book for b in member.borrow_history}
+
+        for genre in fav_genres:
+            genre_books = [b for b in self.books.values()
+                           if b.genre == genre and b.book not in read_book_ids and not b.is_borrowed]
+            genre_books.sort(key=lambda b: b.borrow_count, reverse=True)
+            recommendations.extend(genre_books)
+        if len(recommendations) < limit:
+            remaining = [b for b in self.sort_books(by="popularity")
+                        if b.book not in read_book_ids and b not in recommendations and not b.is_borrowed]
+            recommendations.extend(remaining) 
+        return recommendations[:limit]
+    def generate_overdue_report(self, current_date=None):
+        now = current_date or datetime.now()
+        report = []
+        for loan in self.loans:
+            if loan.return_date is None and now > loan.due_date:
+                fine = loan.calculate_fine(current_date=now)
+                report.append({"loan_id": loan.loan,
+                               "member": loan.member.name,
+                               "book": loan.book.title,
+                               "due_date": loan.due_date.strftime("%Y-%m-%d"),
+                               "fine": fine})
+        return report
+    def save_to_json(self , filename="library_data.json"):
+        data = {"books": [b.to_dict() for b in self.books.values()],
+                "members": [m.to_dict() for m in self.members.values()],
+                "loans": [l.to_dict() for l in self.loans]}
+        with open(filename, "w", encoding="utf-8") as f:
+            json.dump(data, f, indent=4, ensure_ascii=False)
+            print(f"Veriler '{filename}' dosyasına kaydedildi.")              
+
+
 

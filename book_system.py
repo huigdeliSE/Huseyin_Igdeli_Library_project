@@ -1,4 +1,3 @@
-<<<<<<< HEAD
 import library_code
 class Book: 
     def __init__(self, book, title, author, genre, pub_year):
@@ -24,4 +23,9 @@ class Author:
         self.name = name        
     def to_dict(self):
         return {"author": self.author, "name": self.name}
+<<<<<<< HEAD
     
+=======
+        
+
+>>>>>>> f324e43 (Stage_03 commits)

@@ -1,4 +1,3 @@
-<<<<<<< HEAD
 import book_system
 import member_system
 from datetime import datetime, timedelta
