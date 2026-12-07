@@ -1,0 +1,8 @@
+{
+    "source": "IEU Library Tariff 2026-2027",
+    "daily_fine_rate": "4.00",
+    "currency": "TRY",
+    "default_due_days": 14,
+    "burst_borrow_threshold": 3,
+    "high_fine_threshold": "40.00"
+}
